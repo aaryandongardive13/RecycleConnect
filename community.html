@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community - RecycleConnect</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="Stylesheet" type="text/css" href="Style.css">
+    <style>
+        /* Community Page Specific Styles */
+        .community-hero {
+            margin-top: 140px;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+                        url('https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 100px 0;
+            text-align: center;
+            border-radius: 0;
+        }
+
+        .community-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--white);
+        }
+
+        .community-hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            color: var(--white);
+        }
+
+        .community-stats {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin-top: 30px;
+        }
+
+        .community-features {
+            padding: 80px 20px;
+            background-color: var(--light-gray);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-card i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--text-color);
+        }
+
+        .feature-card p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .feature-link {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .feature-link:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+
+        .community-events {
+            padding: 80px 20px;
+            background-color: var(--white);
+        }
+
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .event-card {
+            background: var(--light-gray);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .event-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .event-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .event-card:hover .event-image img {
+            transform: scale(1.1);
+        }
+
+        .event-details {
+            padding: 20px;
+        }
+
+        .event-date {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .event-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--text-color);
+        }
+
+        .event-location {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .event-description {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .event-button {
+            display: inline-block;
+            padding: 8px 20px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .event-button:hover {
+            background-color: var(--secondary-color);
+        }
+
+        .community-forum {
+            padding: 80px 20px;
+            background-color: var(--light-gray);
+        }
+
+        .forum-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .forum-category {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+
+        .forum-category:hover {
+            transform: translateY(-5px);
+        }
+
+        .forum-category h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        .forum-category h3 i {
+            font-size: 1.5rem;
+        }
+
+        .forum-stats {
+            display: flex;
+            justify-content: space-between;
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+
+        .recent-topics {
+            margin-top: 50px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .topic-card {
+            background: var(--white);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .topic-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .topic-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .topic-author {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .author-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            overflow: hidden;
+        }
+
+        .author-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .topic-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--text-color);
+        }
+
+        .topic-preview {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .topic-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .topic-tags {
+            display: flex;
+            gap: 10px;
+        }
+
+        .topic-tag {
+            background-color: #f0f0f0;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+        }
+
+        .success-stories {
+            padding: 80px 20px;
+            background-color: var(--white);
+        }
+
+        .stories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .story-card {
+            background: var(--light-gray);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+
+        .story-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .story-image {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .story-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .story-content {
+            padding: 25px;
+        }
+
+        .story-title {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--text-color);
+        }
+
+        .story-excerpt {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .story-meta {
+            display: flex;
+            justify-content: space-between;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .join-community {
+            padding: 80px 20px;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+                        url('https://images.unsplash.com/photo-1531206715517-5c0ba140b2b8?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            text-align: center;
+            color: var(--white);
+        }
+
+        .join-community h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .join-community p {
+            max-width: 700px;
+            margin: 0 auto 30px;
+            font-size: 1.1rem;
+        }
+
+        .join-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .join-btn {
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .primary-join {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .secondary-join {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .primary-join:hover {
+            background: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+
+        .secondary-join:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-3px);
+        }
+
+        @media (max-width: 768px) {
+            .community-hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .community-stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .join-buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .join-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <!-- Top Bar -->
+        <div class="header-top">
+            <div class="header-top-content">
+                <div class="contact-info">
+                    <i class="fas fa-envelope"></i> info@recycleconnect.com
+                    <i class="fas fa-phone ml-3"></i> +1 234 567 890
+                </div>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Header -->
+        <div class="main-header">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-recycle"></i>
+                    <h1>RecycleConnect</h1>
+                </a>
+                <nav>
+                    <ul class="nav-menu">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                        <li><a href="Marketplace.html">Marketplace</a></li>
+                        <li><a href="community.html" class="active">Community</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="user-actions">
+                    <div class="search-bar">
+                        <input type="text" placeholder="Search...">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div class="auth-buttons">
+                        <button class="login-btn" onclick="window.location.href='login.html'">Login</button>
+                        <button class="signup-btn" onclick="window.location.href='signup.html'">Sign Up</button>
+                    </div>
+                    <div class="user-section">
+                        <div class="user-status">
+                            <i class="fas fa-user-circle"></i>
+                            <span id="userEmail"></span>
+                        </div>
+                        <button class="logout-btn" onclick="handleLogout()">
+                            <i class="fas fa-sign-out-alt"></i>
+                            Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Community Hero Section -->
+    <section class="community-hero">
+        <div class="container">
+            <h1>Join Our Sustainable Community</h1>
+            <p>Connect with like-minded individuals passionate about recycling, sustainability, and making a positive impact on our planet.</p>
+            <div class="hero-buttons">
+                <a href="#join-now" class="hero-btn primary-btn">Join Now</a>
+                <a href="#learn-more" class="hero-btn secondary-btn">Learn More</a>
+            </div>
+            <div class="community-stats">
+                <div class="stat-item">
+                    <div class="stat-number">15K+</div>
+                    <div class="stat-label">Community Members</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">500+</div>
+                    <div class="stat-label">Local Groups</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">2K+</div>
+                    <div class="stat-label">Monthly Events</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Features Section -->
+    <section class="community-features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Community Features</h2>
+                <p>Discover all the ways you can engage with our sustainable community</p>
+            </div>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <i class="fas fa-comments"></i>
+                    <h3>Discussion Forums</h3>
+                    <p>Share ideas, ask questions, and engage in meaningful conversations about sustainability and recycling practices.</p>
+                    <a href="#forums" class="feature-link">Browse Forums</a>
+                </div>
+
+                <div class="feature-card">
+                    <i class="fas fa-calendar-alt"></i>
+                    <h3>Local Events</h3>
+                    <p>Join cleanup drives, workshops, and community gatherings focused on environmental conservation.</p>
+                    <a href="#events" class="feature-link">View Events</a>
+                </div>
+
+                <div class="feature-card">
+                    <i class="fas fa-users"></i>
+                    <h3>Local Groups</h3>
+                    <p>Connect with recycling enthusiasts in your area and collaborate on local sustainability initiatives.</p>
+                    <a href="#groups" class="feature-link">Find Groups</a>
+                </div>
+
+                <div class="feature-card">
+                    <i class="fas fa-lightbulb"></i>
+                    <h3>Knowledge Hub</h3>
+                    <p>Access guides, tutorials, and resources to learn more about sustainable living and recycling techniques.</p>
+                    <a href="#resources" class="feature-link">Explore Resources</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Upcoming Events Section -->
+    <section class="community-events">
+        <div class="container">
+            <div class="section-title">
+                <h2>Upcoming Events</h2>
+                <p>Join our community events and make a difference together</p>
+            </div>
+            <div class="events-grid">
+                <div class="event-card">
+                    <div class="event-image">
+                        <img src="https://images.unsplash.com/photo-1530023367847-a683933f4172?ixlib=rb-4.0.3" alt="Beach Cleanup">
+                    </div>
+                    <div class="event-details">
+                        <span class="event-date">June 5, 2024</span>
+                        <h3 class="event-title">Community Beach Cleanup</h3>
+                        <div class="event-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Marina Beach, Chennai</span>
+                        </div>
+                        <p class="event-description">Join us for a day of beach cleaning and conservation education. Help protect our marine life and keep our beaches beautiful.</p>
+                        <a href="#register" class="event-button">Register Now</a>
+                    </div>
+                </div>
+
+                <div class="event-card">
+                    <div class="event-image">
+                        <img src="https://images.unsplash.com/photo-1544928147-79a2dbc1f389?ixlib=rb-4.0.3" alt="Recycling Workshop">
+                    </div>
+                    <div class="event-details">
+                        <span class="event-date">June 12, 2024</span>
+                        <h3 class="event-title">DIY Recycling Workshop</h3>
+                        <div class="event-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Community Center, Bangalore</span>
+                        </div>
+                        <p class="event-description">Learn creative ways to repurpose everyday items and reduce waste. Perfect for beginners and families.</p>
+                        <a href="#register" class="event-button">Register Now</a>
+                    </div>
+                </div>
+
+                <div class="event-card">
+                    <div class="event-image">
+                        <img src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?ixlib=rb-4.0.3" alt="Tree Planting">
+                    </div>
+                    <div class="event-details">
+                        <span class="event-date">June 20, 2024</span>
+                        <h3 class="event-title">Urban Tree Planting Drive</h3>
+                        <div class="event-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>City Park, Mumbai</span>
+                        </div>
+                        <p class="event-description">Help increase urban green cover by planting trees in your community. All equipment and saplings provided.</p>
+                        <a href="#register" class="event-button">Register Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Forum Section -->
+    <section class="community-forum">
+        <div class="container">
+            <div class="section-title">
+                <h2>Community Forum</h2>
+                <p>Join the conversation and share your knowledge with our community</p>
+            </div>
+            <div class="forum-categories">
+                <div class="forum-category">
+                    <h3><i class="fas fa-recycle"></i> Recycling Tips</h3>
+                    <p>Share and discover effective ways to recycle different materials and reduce waste in your daily life.</p>
+                    <div class="forum-stats">
+                        <span>245 Topics</span>
+                        <span>1.2K Posts</span>
+                    </div>
+                </div>
+
+                <div class="forum-category">
+                    <h3><i class="fas fa-leaf"></i> Sustainable Living</h3>
+                    <p>Discuss eco-friendly lifestyle choices, zero-waste practices, and sustainable alternatives.</p>
+                    <div class="forum-stats">
+                        <span>189 Topics</span>
+                        <span>956 Posts</span>
+                    </div>
+                </div>
+
+                <div class="forum-category">
+                    <h3><i class="fas fa-hands-helping"></i> Community Projects</h3>
+                    <p>Collaborate on local initiatives, share project ideas, and find volunteers for environmental causes.</p>
+                    <div class="forum-stats">
+                        <span>132 Topics</span>
+                        <span>784 Posts</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="recent-topics">
+                <h3>Recent Discussions</h3>
+                <div class="topic-card">
+                    <div class="topic-header">
+                        <div class="topic-author">
+                            <div class="author-avatar">
+                                <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="User Avatar">
+                            </div>
+                            <div>
+                                <div class="author-name">Priya Sharma</div>
+                                <div class="post-date">Posted 2 days ago</div>
+                            </div>
+                        </div>
+                        <div class="topic-replies">12 Replies</div>
+                    </div>
+                    <h3 class="topic-title">Creative ways to reuse plastic bottles at home</h3>
+                    <p class="topic-preview">I've been collecting plastic bottles and looking for creative ways to repurpose them instead of sending them to recycling. Has anyone tried making planters or other household items?</p>
+                    <div class="topic-footer">
+                        <div class="topic-tags">
+                            <span class="topic-tag">Plastic</span>
+                            <span class="topic-tag">DIY</span>
+                            <span class="topic-tag">Upcycling</span>
+                        </div>
+                        <a href="#view-topic" class="feature-link">View Discussion</a>
+                    </div>
+                </div>
+
+                <div class="topic-card">
+                    <div class="topic-header">
+                        <div class="topic-author">
+                            <div class="author-avatar">
+                                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="User Avatar">
+                            </div>
+                            <div>
+                                <div class="author-name">Rahul Patel</div>
+                                <div class="post-date">Posted 4 days ago</div>
+                            </div>
+                        </div>
+                        <div class="topic-replies">8 Replies</div>
+                    </div>
+                    <h3 class="topic-title">Starting a community composting program in apartments</h3>
+                    <p class="topic-preview">I live in an apartment complex and want to start a community composting program. Has anyone successfully implemented this in their building? What challenges did you face?</p>
+                    <div class="topic-footer">
+                        <div class="topic-tags">
+                            <span class="topic-tag">Composting</span>
+                            <span class="topic-tag">Community</span>
+                            <span class="topic-tag">Food Waste</span>
+                        </div>
+                        <a href="#view-topic" class="feature-link">View Discussion</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Stories Section -->
+    <section class="success-stories">
+        <div class="container">
+            <div class="section-title">
+                <h2>Success Stories</h2>
+                <p>Inspiring stories from our community members making a difference</p>
+            </div>
+            <div class="stories-grid">
+                <div class="story-card">
+                    <div class="story-image">
+                        <img src="https://images.unsplash.com/photo-1617450365226-9bf28c04e130?ixlib=rb-4.0.3" alt="School Recycling Program">
+                    </div>
+                    <div class="story-content">
+                        <h3 class="story-title">School Recycling Revolution</h3>
+                        <p class="story-excerpt">How a group of students transformed their school's waste management system and reduced landfill waste by 70% in just six months.</p>
+                        <div class="story-meta">
+                            <span>By Delhi Public School</span>
+                            <a href="#read-more">Read More</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="story-card">
+                    <div class="story-image">
+                        <img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?ixlib=rb-4.0.3" alt="Plastic Free Community">
+                    </div>
+                    <div class="story-content">
+                        <h3 class="story-title">Plastic-Free Neighborhood</h3>
+                        <p class="story-excerpt">The journey of a small community in Pune that eliminated single-use plastics through education, alternatives, and community engagement.</p>
+                        <div class="story-meta">
+                            <span>By Green Pune Initiative</span>
+                            <a href="#read-more">Read More</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="story-card">
+                    <div class="story-image">
+                        <img src="https://images.unsplash.com/photo-1621451537084-482c73073a0f?ixlib=rb-4.0.3" alt="E-waste Collection">
+                    </div>
+                    <div class="story-content">
+                        <h3 class="story-title">E-Waste Collection Drive</h3>
+                        <p class="story-excerpt">How a tech company partnered with RecycleConnect to collect and properly recycle over 5 tons of electronic waste from the community.</p>
+                        <div class="story-meta">
+                            <span>By TechRecycle India</span>
+                            <a href="#read-more">Read More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Join Community Section -->
+    <section class="join-community" id="join-now">
+        <div class="container">
+            <h2>Become Part of Our Community</h2>
+            <p>Join thousands of environmentally conscious individuals making a difference through sustainable practices, knowledge sharing, and community action.</p>
+            <div class="join-buttons">
+                <a href="signup.html" class="join-btn primary-join">Sign Up Now</a>
+                <a href="about.html" class="join-btn secondary-join">Learn More About Us</a>
+            </div>
+        </div>
+    </section>
+
+    <button id="backToTop" title="Go to top">↑</button>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About RecycleConnect</h3>
+                <p>Connecting communities for a sustainable future through innovative recycling and donation solutions.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="Marketplace.html">Marketplace</a></li>
+                    <li><a href="community.html">Community</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Connect With Us</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fab fa-facebook"></i> Facebook</a></li>
+                    <li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li>
+                    <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
+                    <li><a href="#"><i class="fab fa-linkedin"></i> LinkedIn</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Newsletter</h3>
+                <p>Stay updated with our latest projects and initiatives.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Enter your email">
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 RecycleConnect. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+    function handleLogout() {
+        fetch('http://localhost:5000/api/logout', {
+            method: 'GET',
+            credentials: 'include'
+        })
+        .then(response => response.json())
+        .then(data => {
+            // Clear any stored session/local storage data
+            localStorage.removeItem('user');
+            sessionStorage.removeItem('user');
+
+            // Update UI to show logged out state
+            document.body.classList.remove('logged-in');
+            document.querySelector('.user-section').style.display = 'none';
+            document.querySelector('.auth-buttons').style.display = 'flex';
+
+            window.location.href = 'login.html';
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('Error logging out. Please try again.');
+        });
+    }
+
+    // Check login status on page load
+    document.addEventListener('DOMContentLoaded', function() {
+        const user = JSON.parse(localStorage.getItem('user'));
+        if (user) {
+            document.body.classList.add('logged-in');
+            document.getElementById('userEmail').textContent = user.email;
+            document.querySelector('.user-section').style.display = 'flex';
+            document.querySelector('.auth-buttons').style.display = 'none';
+        } else {
+            document.querySelector('.user-section').style.display = 'none';
+            document.querySelector('.auth-buttons').style.display = 'flex';
+        }
+
+        // Back to top button functionality
+        const backToTopButton = document.getElementById('backToTop');
+
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+                backToTopButton.style.display = 'block';
+            } else {
+                backToTopButton.style.display = 'none';
+            }
+        });
+
+        backToTopButton.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    });
+    </script>
+</body>
+</html>
